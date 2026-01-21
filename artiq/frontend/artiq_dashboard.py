@@ -234,7 +234,7 @@ def main():
     smgr.start()
     atexit_register_coroutine(smgr.stop)
 
-    # work around for https://github.com/m-labs/artiq/issues/1307
+    # work around for https://git.m-labs.hk/M-Labs/artiq/issues/1161
     d_ttl_dds.ttl_dock.show()
     d_ttl_dds.dds_dock.show()
 
