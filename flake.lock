@@ -13,15 +13,15 @@
       "locked": {
         "lastModified": 1720768567,
         "narHash": "sha256-3VoK7o5MtHtbHLrc6Pv+eQWFtaz5Gd/YWyV5TD3c5Ss=",
-        "owner": "m-labs",
-        "repo": "artiq-comtools",
+        "ref": "refs/heads/master",
         "rev": "f93570d8f2ed5a3cfb3e1c16ab00f2540551e994",
-        "type": "github"
+        "revCount": 25,
+        "type": "git",
+        "url": "https://git.m-labs.hk/M-Labs/artiq-comtools"
       },
       "original": {
-        "owner": "m-labs",
-        "repo": "artiq-comtools",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.m-labs.hk/M-Labs/artiq-comtools.git"
       }
     },
     "flake-utils": {
@@ -94,15 +94,15 @@
       "locked": {
         "lastModified": 1733319649,
         "narHash": "sha256-ATJV2UV9FXEiTF6/1BvZ2HmB0goF5TZ2ytgRBwD/BGg=",
-        "owner": "m-labs",
-        "repo": "sipyco",
+        "ref": "refs/heads/master",
         "rev": "27312727bdb8a182bd6e222e4cbdd3f39ae41d4e",
-        "type": "github"
+        "revCount": 92,
+        "type": "git",
+        "url": "https://git.m-labs.hk/M-Labs/sipyco"
       },
       "original": {
-        "owner": "m-labs",
-        "repo": "sipyco",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.m-labs.hk/M-Labs/sipyco.git"
       }
     },
     "src-migen": {
@@ -110,15 +110,15 @@
       "locked": {
         "lastModified": 1727677091,
         "narHash": "sha256-Zg3SQnTwMM/VkOGKogbPyuCC2NhLy8HB2SPEUWWNgCU=",
-        "owner": "m-labs",
-        "repo": "migen",
+        "ref": "refs/heads/master",
         "rev": "c19ae9f8ae162ffe2d310a92bfce53ac2a821bc8",
-        "type": "github"
+        "revCount": 2052,
+        "type": "git",
+        "url": "https://git.m-labs.hk/M-Labs/migen"
       },
       "original": {
-        "owner": "m-labs",
-        "repo": "migen",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.m-labs.hk/M-Labs/migen.git"
       }
     },
     "src-misoc": {
@@ -131,12 +131,12 @@
         "revCount": 2460,
         "submodules": true,
         "type": "git",
-        "url": "https://github.com/m-labs/misoc.git"
+        "url": "https://git.m-labs.hk/M-Labs/misoc"
       },
       "original": {
         "submodules": true,
         "type": "git",
-        "url": "https://github.com/m-labs/misoc.git"
+        "url": "https://git.m-labs.hk/M-Labs/misoc.git"
       }
     },
     "src-pythonparser": {
@@ -144,15 +144,15 @@
       "locked": {
         "lastModified": 1628745371,
         "narHash": "sha256-p6TgeeaK4NEmbhimEXp31W8hVRo4DgWmcCoqZ+UdN60=",
-        "owner": "m-labs",
-        "repo": "pythonparser",
+        "ref": "refs/heads/master",
         "rev": "5413ee5c9f8760e95c6acd5d6e88dabb831ad201",
-        "type": "github"
+        "revCount": 151,
+        "type": "git",
+        "url": "https://git.m-labs.hk/M-Labs/pythonparser"
       },
       "original": {
-        "owner": "m-labs",
-        "repo": "pythonparser",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.m-labs.hk/M-Labs/pythonparser.git"
       }
     },
     "systems": {
