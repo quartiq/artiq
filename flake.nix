@@ -2,7 +2,7 @@
   description = "A leading-edge control system for quantum information experiments";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay?ref=snapshot/2024-08-01";
@@ -106,13 +106,13 @@
         (ncurses'.override {unicodeSupport = false;})
         zlib
         libuuid
-        xorg.libSM
-        xorg.libICE
-        xorg.libXrender
-        xorg.libX11
-        xorg.libXext
-        xorg.libXtst
-        xorg.libXi
+        libsm
+        libice
+        libxrender
+        libx11
+        libxext
+        libxtst
+        libxi
         freetype
         fontconfig
       ];
@@ -160,7 +160,7 @@
       nativeBuildInputs = [pkgs.qt6.wrapQtAppsHook];
       propagatedBuildInputs =
         [pkgs.llvm_20 pkgs.lld_20 sipyco.packages.x86_64-linux.sipyco pythonparser pkgs.qt6.qtsvg artiq-comtools.packages.x86_64-linux.artiq-comtools]
-        ++ (with pkgs.python3Packages; [llvmlite pyqtgraph pygit2 numpy python-dateutil scipy prettytable pyserial levenshtein h5py pyqt6 (qasync.override { pyqt5 = pyqt6; }) tqdm lmdb jsonschema platformdirs]);
+        ++ (with pkgs.python3Packages; [llvmlite pyqtgraph pygit2 numpy python-dateutil scipy prettytable pyserial levenshtein h5py pyqt6 qasync tqdm lmdb jsonschema platformdirs]);
 
       dontWrapQtApps = true;
       postFixup = ''
