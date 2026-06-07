@@ -37,6 +37,7 @@
       url = "https://git.m-labs.hk/M-Labs/misoc.git";
       type = "git";
       submodules = true;
+      ref = "release-9";
       flake = false;
     };
 
