@@ -6,6 +6,8 @@ M-Labs recommends installing ARTIQ through Nix (on Linux) or MSYS2 (on Windows).
 .. warning::
   Before following these instructions, make sure that you know whether you want to install the beta, stable, or legacy versions of ARTIQ. Major versions are not interchangeable. In particular, your software version should match the gateware version of the core device you intend to use. See also :doc:`releases` for a description of the ARTIQ release model.
 
+  This is the **stable** version of the manual, and these instructions will install the ARTIQ stable channel, which is currently **ARTIQ-9**.
+
 Installing via Nix (Linux)
 --------------------------
 
