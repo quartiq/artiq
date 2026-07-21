@@ -628,9 +628,12 @@ class CommKernel:
                                              exn_type.__qualname__)
                 self._write_int32(embedding_map.store_str(name))
                 # Contrary to the docs, KeyError message given by str(exn) is
-                # inconsistent to the argument.
+                # inconsistent to the argument when it only has 1 argument.
                 # https://bugs.python.org/issue2651
-                exn_str = str(exn.args[0] if exn_type is KeyError else exn)
+                if exn_type is KeyError and len(exn.args) == 1:
+                    exn_str = str(exn.args[0])
+                else:
+                    exn_str = str(exn)
                 self._write_int32(embedding_map.store_str(self._truncate_message(exn_str)))
                 for index in range(3):
                     self._write_int64(0)
