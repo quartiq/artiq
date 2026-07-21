@@ -289,7 +289,10 @@ def put_exception_report():
     # been printed.
     if not isinstance(exc, CompileError):
         short_exc_info = type(exc).__name__
-        exc_str = str(exc)
+        # Contrary to the docs, KeyError message given by str(exc) is
+        # inconsistent to the argument.
+        # https://bugs.python.org/issue2651
+        exc_str = str(exc.args[0] if type(exc) is KeyError else exc)
         if exc_str:
             short_exc_info += ": " + exc_str.splitlines()[0]
         lines = ["Terminating with exception ("+short_exc_info+")\n"]
