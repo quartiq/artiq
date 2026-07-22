@@ -564,7 +564,6 @@
                   artiq
                   ps.paramiko
                 ]
-                ++ ps.paramiko.optional-dependencies.ed25519
           ))
           pkgs.llvm_20
           pkgs.lld_20
