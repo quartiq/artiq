@@ -23,6 +23,7 @@ __pycache__/
 
 /artiq/test/results
 /artiq/examples/*/results
+/artiq/examples/*/device_db.py
 /artiq/examples/*/last_rid.pyon
 /artiq/examples/*/dataset_db.mdb
 /artiq/examples/*/dataset_db.mdb-lock
