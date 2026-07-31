@@ -1,0 +1,16 @@
+{
+    "target": "kasli",
+    "variant": "kasli_suservo",
+    "hw_rev": "v2.0",
+    "drtio_role": "master",
+    "peripherals": [
+        {
+            "type": "suservo",
+            "proto_rev": 9,
+            "sampler_ports": [0, 1],
+            "urukul_ports": [[2, 3], [4, 5]],
+            "clk_sel": 2,
+            "synchronization": true
+        }
+    ]
+}

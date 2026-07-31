@@ -1,0 +1,8 @@
+{
+    "target": "kasli_soc",
+    "variant": "kasli_soc",
+    "hw_rev": "v1.0",
+    "drtio_role": "master",
+    "peripherals": [
+    ]
+}

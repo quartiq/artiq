@@ -1,0 +1,79 @@
+{
+    "target": "kasli",
+    "variant": "kasli_generic",
+    "hw_rev": "v2.0",
+    "drtio_role": "master",
+    "peripherals": [
+        {
+            "type": "dio",
+            "board": "BNC_TTL",
+            "ports": [0],
+            "edge_counter": true,
+            "bank_direction_low": "input",
+            "bank_direction_high": "output"
+        },
+        {
+            "type": "dio",
+            "board": "MCX_TTL",
+            "ports": [1],
+            "edge_counter": true,
+            "bank_direction_low": "input",
+            "bank_direction_high": "output"
+        },
+        {
+            "type": "dio",
+            "board": "MCX_TTL",
+            "ports": [2],
+            "bank_direction_low": "input",
+            "bank_direction_high": "output"
+        },
+        {
+            "type": "urukul",
+            "proto_rev": 9,
+            "dds": "ad9910",
+            "ports": [3, 4],
+            "synchronization": true,
+            "clk_sel": 2,
+            "pll_en": 0,
+            "refclk": 125e6
+        },
+        {
+            "type": "mirny",
+            "ports": [5],
+            "clk_sel": "mmcx",
+            "refclk": 125e6,
+            "almazny": true
+        },
+        {
+            "type": "phaser",
+            "ports": [6]
+        },
+        {
+            "type": "phaser_drtio",
+            "gateware_variant": "mtdds",
+            "hardware_variant": "upconverter",
+            "ports": [7],
+            "tones": 26,
+            "dds_bandwidth": 250e6,
+            "drtio_destination": 4
+        },
+        {
+            "type": "sampler",
+            "ports": [8]
+        },
+        {
+            "type": "zotino",
+            "ports": [9]
+        },
+        {
+            "type": "fastino",
+            "ports": [10],
+            "log2_width": 0
+        },
+        {
+            "type": "grabber",
+            "ports": [11],
+            "roi_engine_count": 16
+        }
+    ]
+}

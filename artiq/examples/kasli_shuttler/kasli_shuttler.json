@@ -1,6 +1,6 @@
 {
     "target": "kasli",
-    "variant": "shuttlerdemo",
+    "variant": "kasli_shuttler",
     "hw_rev": "v2.0",
     "drtio_role": "master",
     "peripherals": [
