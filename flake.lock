@@ -11,11 +11,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1781159108,
-        "narHash": "sha256-LhlvQ1hSVgOyZvFASpQ7vyA8x4okGV9MFB3cYlgNhIE=",
+        "lastModified": 1784561780,
+        "narHash": "sha256-Uip+vQFtJi25zwzHDyqt/zExlNrCtoZesZMnSD0k/6M=",
         "ref": "refs/heads/master",
-        "rev": "3e81cfb88bbe52ec9921629766586cffc19bfcfa",
-        "revCount": 51,
+        "rev": "26491e581fad362e0d9579e164a04e98d7c5e5e0",
+        "revCount": 60,
         "type": "git",
         "url": "https://git.m-labs.hk/M-Labs/artiq-comtools.git"
       },
@@ -87,11 +87,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1782847225,
-        "narHash": "sha256-JC9PjqKYG9ve5U8aDOLQipp3+KLANBHUvGdLZlxzdKI=",
+        "lastModified": 1785599192,
+        "narHash": "sha256-dg4RTtDxnXY13UkJNdhmgTUTl0n/IJBlCigfO7nutZw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "95ca1e203c0750115fd4a6f17d5a245dfe6b1edd",
+        "rev": "6d65bfc1bcef2ef39a239d38e577e92a89fb0f07",
         "type": "github"
       },
       "original": {
@@ -158,11 +158,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1776943619,
-        "narHash": "sha256-GGw/wCduc/9OEZ1XYwDH7xOPEjUNVJPhI8yk59SmAGA=",
+        "lastModified": 1784687718,
+        "narHash": "sha256-M04PsE0uJegYuhN9DNDnhihcUVD8vOzFSHYcEUi3548=",
         "ref": "refs/heads/master",
-        "rev": "08114235deb00b7406ab12224c8144c6c310e98a",
-        "revCount": 158,
+        "rev": "986ef9bb147d32069fa0601cc518cf7b2b1d0072",
+        "revCount": 167,
         "type": "git",
         "url": "https://git.m-labs.hk/M-Labs/sipyco.git"
       },
@@ -174,11 +174,11 @@
     "src-migen": {
       "flake": false,
       "locked": {
-        "lastModified": 1782587214,
-        "narHash": "sha256-g80vPVhMKjregKdDJPeP9MQ7MPSIvDeu+gTCEONUt7Y=",
+        "lastModified": 1785489033,
+        "narHash": "sha256-1FYVfYqqRH4HL1T+bgaioHrmOUwUcAzpMtQ32AFqNB8=",
         "ref": "refs/heads/master",
-        "rev": "70fc3b087637e67e5809d22c340d9b15384a3bc9",
-        "revCount": 2079,
+        "rev": "311773c163cc73c7214d37e94da5f34d578f2e05",
+        "revCount": 2080,
         "type": "git",
         "url": "https://git.m-labs.hk/M-Labs/migen.git"
       },
