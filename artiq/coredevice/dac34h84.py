@@ -183,7 +183,7 @@ class DAC34H84:
         """
         reg = self.read(0x02)
         delay(40.0 * us)
-        if en:
+        if enable:
             self.write(0x02, reg | 1 << 6 | 1 << 4)
         else:
             self.write(0x02, reg & ~(1 << 4) & ~(1 << 6))
