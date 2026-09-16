@@ -204,6 +204,17 @@ As above in the Nix section, you may find yourself wanting to add other useful p
 
 For more see the `MSYS2 documentation <https://www.msys2.org/docs/package-management/>`_ on package management. If your favorite package is not available with MSYS2, contact M-Labs using the helpdesk@ email.
 
+.. note::
+  MSYS2 by default runs on a `mintty <https://mintty.github.io/>`_ terminal. Mintty does not own a real Windows console, so processes started from it (``artiq_session``, ``artiq_ctlmgr``, etc.) may be left running in the background instead of shutting down cleanly when the window is closed (see `msys2-runtime#267 <https://github.com/msys2/msys2-runtime/issues/267>`_).
+
+  To avoid mintty, use the native Windows shell instead. Open a Windows Command Prompt and run: ::
+
+    C:\msys64\msys2_shell.cmd -defterm -no-start -clang64
+
+  To make this permanent, create a new shortcut with the above command as its target, then pin it to the Start Menu or taskbar.
+
+  In ARTIQ-10, this issue is already fixed in the offline installer, which uses the native Windows console by default.
+
 Installing via Conda [DEPRECATED]
 ---------------------------------
 
