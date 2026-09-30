@@ -34,18 +34,21 @@
             "ports": [3, 4],
             "synchronization": true,
             "clk_sel": 2,
-            "pll_en": 0,
-            "refclk": 125e6
+            "refclk": 125e6,
+            "clk_div": 0,
+            "pll_en": 1
         },
         {
             "type": "mirny",
             "ports": [5],
+            "almazny": true,
+            "almazny_hw_rev": "v1.1",
             "clk_sel": "mmcx",
-            "refclk": 125e6,
-            "almazny": true
+            "refclk": 125e6
         },
         {
             "type": "phaser",
+            "mode": "base",
             "ports": [6]
         },
         {
