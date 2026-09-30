@@ -343,6 +343,8 @@ The *coarse timestamp* of an event is its timestamp as according to the lower re
 
 Glossary
 --------
+.. _rtio-glossary:
+
 .. glossary::
 
   Kernel
