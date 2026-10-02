@@ -5,6 +5,7 @@ from time import sleep
 from artiq.experiment import *
 from artiq.test.hardware_testbench import ExperimentCase
 from artiq.coredevice.comm_kernel import RPCReturnValueError
+from artiq.coredevice.comm_mgmt import CommMgmt
 
 
 class _Roundtrip(EnvExperiment):
@@ -213,8 +214,34 @@ class RPCTypesTest(ExperimentCase):
         exp.run_send()
 
     def test_recv(self):
-        exp = self.create(_RPCTypes)
-        exp.run_send()
+        core_addr = self.device_mgr.get_desc("core")["arguments"]["host"]
+        mgmt = CommMgmt(core_addr)
+        try:
+            mgmt.clear_log()
+            exp = self.create(_RPCTypes)
+            exp.run_recv()
+            log = mgmt.get_log()
+            lines = [ line.split("):", 1)[1].strip() for line in log.splitlines() ]
+            # ordered, copied from log output
+            values = [
+                "True", "1", "4294967296",
+                ("1.00000", "1.000000"), # HACK: floating point precision differs between targets
+                "foo", "bytes([102, 111, 111])", "bytearray([102, 111, 111])",
+                "(1, 2)", "[2, 3]", "range(0, 10, 1)",
+                "array([1, 2])", "array([array([1, 2]), array([3, 4])])"
+            ]
+
+            curr_line_no = 0
+            for exp_lines in values:
+                remaining_lines = lines[curr_line_no:]
+                for line in remaining_lines:
+                    curr_line_no += 1
+                    if line in exp_lines:
+                        break
+                else:
+                    raise ValueError("Missing line from log: ", exp_line)
+        finally:
+            mgmt.close()
 
     def test_mismatch(self):
         exp = self.create(_RPCTypes)
