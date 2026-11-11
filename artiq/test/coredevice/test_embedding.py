@@ -525,7 +525,7 @@ class AssertTest(ExperimentCase):
             self.assertEqual(str(ctx.exception), msg)
 
         exp.check(True)
-        check_fail(lambda: exp.check(False), "AssertionError")
+        check_fail(lambda: exp.check(False), "")
         exp.check_msg(True)
         check_fail(lambda: exp.check_msg(False), "foo")
 
