@@ -2215,7 +2215,9 @@ class ARTIQIRGenerator(algorithm.Visitor):
         ]
 
         if message is None:
-            attributes.append(ir.Constant(typ.name, builtins.TStr()))
+            # https://docs.python.org/3/builtins/exceptions.html#BaseException
+            # If there are no arguments, it shall be an empty string
+            attributes.append(ir.Constant("", builtins.TStr()))
         elif isinstance(message, ir.Constant) or nomsgcheck:
             attributes.append(message)                  # message
         else:
@@ -2824,7 +2826,7 @@ class ARTIQIRGenerator(algorithm.Visitor):
         head = self.current_block
 
         if_failed = self.current_block = self.add_block("assert.fail")
-        text = str(node.msg.s) if node.msg else "AssertionError"
+        text = str(node.msg.s) if node.msg else ""
         msg = ir.Constant(text, builtins.TStr())
         loc_file = ir.Constant(node.loc.source_buffer.name, builtins.TStr())
         loc_line = ir.Constant(node.loc.line(), builtins.TInt32())
