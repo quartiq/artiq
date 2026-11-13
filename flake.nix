@@ -178,8 +178,8 @@
       ## Modifies PATH to pass the wrapped python environment (i.e. python3.withPackages(...) to subprocesses.
       ## Allows subprocesses using python to find all packages you have installed
       makeWrapperArgs = [
-        ''--run'' ''if [ ! -z "$NIX_PYTHONPREFIX" ]; then export PATH=$NIX_PYTHONPREFIX/bin:$PATH;fi' ''
-        "--set" "FONTCONFIG_FILE ${pkgs.fontconfig.out}/etc/fonts/fonts.conf"
+        ''--run'' ''if [ ! -z "$NIX_PYTHONPREFIX" ]; then export PATH=$NIX_PYTHONPREFIX/bin:$PATH; fi''
+        "--set" "FONTCONFIG_FILE" "${pkgs.fontconfig.out}/etc/fonts/fonts.conf"
       ];
 
       # FIXME: automatically propagate lld_20 llvm_20 dependencies
