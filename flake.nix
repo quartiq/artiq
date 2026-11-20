@@ -62,7 +62,20 @@
     };
     pkgs = import nac3.inputs.nixpkgs {
       system = "x86_64-linux";
-      overlays = [(import rust-overlay-patched)];
+      overlays = [
+        (import rust-overlay-patched)
+        (final: prev: {
+          python3Packages = prev.python3Packages.overrideScope (pyself: pysuper: {
+            # Fix the prog of subcommands preceded by positional arguments
+            # (e.g. `afws_client username build`). Remove once
+            # https://github.com/sphinx-doc/sphinx-argparse/pull/105 is
+            # released.
+            sphinx-argparse = pysuper.sphinx-argparse.overridePythonAttrs (old: {
+              patches = (old.patches or []) ++ [ ./fix-sphinx-argparse-subparser-prog.diff ];
+            });
+          });
+        })
+      ];
     };
     pkgs-aarch64 = import nac3.inputs.nixpkgs {system = "aarch64-linux";};
 
