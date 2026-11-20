@@ -108,7 +108,15 @@ class Target:
 
     def optimize(self, llmodule):
         llmachine = self.target_machine()
-        if tuple(int(s) for s in llvmlite_version.split(".")) > (0, 45, 0):
+        llver = tuple(int(s) for s in llvmlite_version.split("."))
+        if llver >= (0, 48, 0):
+            # After llvmlite 0.48.0, the size optimization is requested per-function instead of per-pipeline.
+            # speed_level=2 + "optsize" maps to -Os, see https://llvmlite.readthedocs.io/en/v0.48.0/user-guide/llvm22.html.
+            for llfn in llmodule.functions:
+                llfn.add_function_attribute("optsize")
+            pto = llvm.create_pipeline_tuning_options(speed_level = 2)
+        elif llver >= (0, 46, 0):
+            # After llvmlite 0.46.0, speed_level=2 + size_level=1 maps to -Os.
             pto = llvm.create_pipeline_tuning_options(speed_level = 2, size_level=1)
         else:
             pto = llvm.create_pipeline_tuning_options(size_level=1)
