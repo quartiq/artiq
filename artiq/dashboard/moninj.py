@@ -234,8 +234,21 @@ class _DDSWidget(_MoninjWidget):
         unit = QtWidgets.QLabel("MHz")
         unit.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         grid_edit.addWidget(unit, 0, 3, 1, 1)
-        self.data_stack.addWidget(grid_edit)
 
+        if self.dds_model.is_urukul:
+            self.att_edit = QtWidgets.QDoubleSpinBox()
+            self.att_edit.setRange(0.0, 31.5)
+            self.att_edit.setDecimals(3)
+            self.att_edit.setSingleStep(0.125)
+            self.att_edit.setSuffix(" dB")
+            self.att_edit.setValue(31.5)
+
+            grid_edit.addWidget(
+                QtWidgets.QLabel("Att:"), 1, 1)
+            grid_edit.addWidget(
+                self.att_edit, 1, 2, 1, 2)
+
+        self.data_stack.addWidget(grid_edit)
         self.grid.addWidget(self.data_stack, 2, 1)
 
         # BUTTONS
@@ -246,7 +259,10 @@ class _DDSWidget(_MoninjWidget):
 
         set_btn = QtWidgets.QToolButton()
         set_btn.setText("Set")
-        set_btn.setToolTip("Set frequency")
+        set_btn.setToolTip(
+            "Set the DDS frequency and RF attenuation to the "
+            "entered values, and enable the RF switch."
+        )
         set_grid.addWidget(set_btn, 0, 1, 1, 1)
 
         # for urukuls also allow switching off RF
@@ -303,7 +319,8 @@ class _DDSWidget(_MoninjWidget):
         self.data_stack.setCurrentIndex(0)
         self.button_stack.setCurrentIndex(0)
         frequency = float(self.value_edit.text()) * 1e6
-        self.dm.dds_set_frequency(self.dds_name, self.dds_model, frequency)
+        attenuation = (self.att_edit.value() if self.dds_model.is_urukul else None)
+        self.dm.dds_set_frequency(self.dds_name, self.dds_model, frequency, attenuation)
 
     def cancel_changes(self, cancel):
         self.data_stack.setCurrentIndex(0)
@@ -697,14 +714,19 @@ class _DeviceManager:
                 title,
                 log_msg))
 
-    def dds_set_frequency(self, dds_channel, dds_model, freq):
+    def dds_set_frequency(self, dds_channel, dds_model, freq, attenuation=None):
         action = "self.{ch}.set({freq})".format(
             freq=freq, ch=dds_channel)
         if dds_model.is_urukul:
             action += """
+                # Populate att_reg with the current hardware attenuation settings,
+                # as it is not preserved between experiments. set_att_mu() uses
+                # this value to preserve the attenuation of the other channels.
+                self.{cpld}.get_att_mu()
+                self.{ch}.set_att({att})
                 ch_no = self.{ch}.chip_select - 4
                 self.{cpld}.cfg_switches(rf_sw | 1 << ch_no)
-            """.format(ch=dds_channel, cpld=dds_model.cpld)
+            """.format(ch=dds_channel, cpld=dds_model.cpld, att=attenuation)
         self._dds_faux_injection(
             dds_channel,
             dds_model,
