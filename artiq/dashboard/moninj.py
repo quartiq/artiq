@@ -646,7 +646,7 @@ class _DeviceManager:
         elif dds_model.dds_type == "AD9910":
             # generate import and type annotation for AD9910
             dds_import = "from artiq.coredevice.ad9910 import AD9910"
-            dds_annotation = "{}: KernelInvariant[AD9910[Auto]]".format(dds_channel)
+            dds_annotation = "{}: KernelInvariant[AD9910]".format(dds_channel)
             # -1 before init, 2 after
             channel_init = """
                 if self.{dds_channel}.read32({cfgreg}) == -1:
