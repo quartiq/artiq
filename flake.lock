@@ -70,11 +70,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795428114,
-        "narHash": "sha256-RwSe//7LYG745HzIHJPr6X8G+P51F3ACDlFOEdmzjO8=",
+        "lastModified": 1795745478,
+        "narHash": "sha256-FBxZo2R0XsC3M6SSFIJzvQ+SsTdE+U8Rvekpw+QjkF8=",
         "ref": "refs/heads/master",
-        "rev": "fe8998d6298502671e34eb090e65635551fbffac",
-        "revCount": 2576,
+        "rev": "1944b21d2bf865feddf58cbb6d40b9715d0ed7c6",
+        "revCount": 2597,
         "type": "git",
         "url": "https://git.m-labs.hk/M-Labs/nac3.git"
       },
@@ -92,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792096940,
-        "narHash": "sha256-75jRkpI2iya4fd/FPOyE9+BuiAp/2sV/hYtwrj6IyME=",
+        "lastModified": 1795515138,
+        "narHash": "sha256-h24Pj3Beqf5DhxwLZ0Bvs60rPfcfH8gY2py2++m/uUs=",
         "owner": "nix-community",
         "repo": "naersk",
-        "rev": "5c7912af5141e323ff0bd25c95bd6d3b889b8c53",
+        "rev": "16019d3366f609c2fe854f37c7adc62b35090ff2",
         "type": "github"
       },
       "original": {
