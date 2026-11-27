@@ -115,7 +115,6 @@ class _DefaultArg(EnvExperiment):
 
 
 class DefaultArgTest(ExperimentCase):
-    @unittest.skip("NAC3TODO https://git.m-labs.hk/M-Labs/nac3/issues/528")
     def test_default_arg(self):
         exp = self.create(_DefaultArg)
         self.assertEqual(exp.run(), 42)

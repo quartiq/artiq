@@ -384,7 +384,6 @@ class HostVsDeviceCase(ExperimentCase):
             uut = self.execute(_RPCExceptions, catch=True)
             self.assertTrue(uut.success)
 
-    @unittest.skip("NAC3TODO https://git.m-labs.hk/M-Labs/nac3/issues/533")
     def test_keywords(self):
         for f in self.execute, _run_on_host:
             output = []
