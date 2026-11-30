@@ -4,7 +4,7 @@ from math import floor, ceil
 import numpy as np
 from numpy import int32, int64, uint32, uint64, float64, bool_, str_, ndarray
 from types import GenericAlias, ModuleType, SimpleNamespace, MethodType, FunctionType
-from typing import _GenericAlias, Generic, Literal, TypeVar
+from typing import _GenericAlias, Generic, TypeVar, Literal, Callable
 from enum import EnumType, IntEnum
 from inspect import signature
 
@@ -128,6 +128,7 @@ class Core:
                 "Generic": Generic,
                 "TypeVar": TypeVar,
                 "Literal": Literal,
+                "Callable": Callable,
             },
 
             "numpy": {
