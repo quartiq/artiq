@@ -11,11 +11,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790764873,
-        "narHash": "sha256-OXMmEPPfE/vvBBY5RRs+cABiZiOskCGHE4o7j3MJ/i0=",
+        "lastModified": 1796282212,
+        "narHash": "sha256-tWn3Pa0MWSZ6JWMEA6YQAW204GPbkxpZBbsg2vjJQTc=",
         "ref": "refs/heads/master",
-        "rev": "270ff767bd2e5551e982074c5c1c910b3b5789a6",
-        "revCount": 71,
+        "rev": "652bb6049d8bd290d92a627d331ed91fe7dd16c5",
+        "revCount": 73,
         "type": "git",
         "url": "https://git.m-labs.hk/M-Labs/artiq-comtools.git"
       },
